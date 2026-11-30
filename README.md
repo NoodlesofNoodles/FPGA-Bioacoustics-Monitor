@@ -1,6 +1,6 @@
 # FPGA-Bioacoustics-Monitor
 
-This is a ECE241 project from students of University of Toronto
+This is an ECE241 project from students of the University of Toronto
 
 A bioacoustics monitor that can classify different bird species by their vocalizations.  By processing acoustic frequencies and audio pitch in hardware, the system will accurately identify four species of birds.
 
