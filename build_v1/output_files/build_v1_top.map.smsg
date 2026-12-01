@@ -1,0 +1,7 @@
+Info (10281): Verilog HDL Declaration information at fft_controller.v(39): object "done" differs only in case from object "DONE" in the same scope File: D:/final_project/build_v1/fft/fft_controller.v Line: 39
+Info (10281): Verilog HDL Declaration information at audio_rom_controller.v(23): object "done" differs only in case from object "DONE" in the same scope File: D:/final_project/build_v1/audio/audio_rom_controller.v Line: 23
+Info (10281): Verilog HDL Declaration information at audio_input.v(22): object "done" differs only in case from object "DONE" in the same scope File: D:/final_project/build_v1/audio/audio_input.v Line: 22
+Info (10281): Verilog HDL Declaration information at spectrum_controller.v(23): object "done" differs only in case from object "DONE" in the same scope File: D:/final_project/build_v1/classifier/spectrum_controller.v Line: 23
+Info (10281): Verilog HDL Declaration information at classifier.v(28): object "done" differs only in case from object "DONE" in the same scope File: D:/final_project/build_v1/classifier/classifier.v Line: 28
+Info (10281): Verilog HDL Declaration information at live_classification_controller.v(41): object "error" differs only in case from object "ERROR" in the same scope File: D:/final_project/build_v1/live_classification_controller.v Line: 41
+Info (10281): Verilog HDL Declaration information at normalization.v(20): object "done" differs only in case from object "DONE" in the same scope File: D:/final_project/build_v1/classifier/normalization.v Line: 20

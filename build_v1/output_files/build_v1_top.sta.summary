@@ -1,0 +1,261 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1100mV 85C Model Setup 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -4.880
+TNS   : -202.884
+
+Type  : Slow 1100mV 85C Model Setup 'CLOCK_50'
+Slack : -4.647
+TNS   : -4.647
+
+Type  : Slow 1100mV 85C Model Setup 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 34.824
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'CLOCK_50'
+Slack : 0.237
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 0.367
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.427
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Recovery 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -5.991
+TNS   : -124.203
+
+Type  : Slow 1100mV 85C Model Recovery 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 13.579
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Recovery 'CLOCK_50'
+Slack : 16.542
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Removal 'CLOCK_50'
+Slack : 0.963
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Removal 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 2.353
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Removal 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 3.532
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -0.394
+TNS   : -31.087
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 8.816
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 18.758
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Setup 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -4.932
+TNS   : -204.065
+
+Type  : Slow 1100mV 0C Model Setup 'CLOCK_50'
+Slack : -4.542
+TNS   : -4.542
+
+Type  : Slow 1100mV 0C Model Setup 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 34.903
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Hold 'CLOCK_50'
+Slack : 0.225
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Hold 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 0.340
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Hold 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.404
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Recovery 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -6.028
+TNS   : -126.882
+
+Type  : Slow 1100mV 0C Model Recovery 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 13.726
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Recovery 'CLOCK_50'
+Slack : 16.294
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'CLOCK_50'
+Slack : 0.901
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 2.323
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 3.648
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -0.394
+TNS   : -30.874
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 8.771
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 18.734
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Setup 'CLOCK_50'
+Slack : -3.790
+TNS   : -3.790
+
+Type  : Fast 1100mV 85C Model Setup 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -2.492
+TNS   : -98.776
+
+Type  : Fast 1100mV 85C Model Setup 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 36.737
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'CLOCK_50'
+Slack : 0.138
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 0.139
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.251
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Recovery 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -3.329
+TNS   : -62.820
+
+Type  : Fast 1100mV 85C Model Recovery 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 15.988
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Recovery 'CLOCK_50'
+Slack : 17.681
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'CLOCK_50'
+Slack : 0.569
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 1.486
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 1.851
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 0.088
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 8.812
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 18.880
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Setup 'CLOCK_50'
+Slack : -3.253
+TNS   : -3.253
+
+Type  : Fast 1100mV 0C Model Setup 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -2.416
+TNS   : -93.819
+
+Type  : Fast 1100mV 0C Model Setup 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 37.055
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 0.112
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'CLOCK_50'
+Slack : 0.127
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.220
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Recovery 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : -3.152
+TNS   : -61.610
+
+Type  : Fast 1100mV 0C Model Recovery 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 16.280
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Recovery 'CLOCK_50'
+Slack : 17.656
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'CLOCK_50'
+Slack : 0.521
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 1.341
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 1.838
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'bird_audio_config:AUDIO_CONFIG|avconf:codec_config|mI2C_CTRL_CLK'
+Slack : 0.108
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 8.806
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'DISPLAY|display_core|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 18.881
+TNS   : 0.000
+
+------------------------------------------------------------
