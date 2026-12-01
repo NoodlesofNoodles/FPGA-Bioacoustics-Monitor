@@ -6,20 +6,25 @@ module normalization (
 
     // Spectrum controller interface
     input spectrum_done,
+
     input [54:0] spectrum_data,
     input [54:0] max_power,
 
     output [9:0] spectrum_addr,
 
-    // Normalized memory read interface
+    // Normalized feature memory interface
     input [9:0] feature_addr,
-    output reg [15:0] feature_data,
+    output wire [15:0] feature_data,
 
+    // Status signals
     output done,
     output reg silence
 );
 
+    // =====================================
     // FSM states
+    // =====================================
+
     localparam IDLE     = 3'd0;
     localparam READ_BIN = 3'd1;
     localparam PREPARE  = 3'd2;
@@ -29,78 +34,146 @@ module normalization (
 
     reg [2:0] state;
 
-    // Frequency bin counter
+
+    // =====================================
+    // Internal registers
+    // =====================================
+
+    // Current frequency bin
     reg [9:0] bin_index;
 
-    // Normalized feature memory
-    reg [15:0] feature_mem [0:512];
-
-    // Save maximum power for current frame
+    // Maximum power of current spectrum
     reg [54:0] max_power_reg;
 
-    // Division registers
+    // Normalized feature
+    reg [15:0] normalized_value;
+
+
+    // =====================================
+    // Sequential divider registers
+    // =====================================
+
     reg [70:0] dividend;
     reg [70:0] quotient;
     reg [55:0] remainder;
-
     reg [6:0] div_count;
 
-    // Temporary normalized result
-    reg [15:0] normalized_value;
+    wire [55:0] shifted_remainder;
+    wire [55:0] divisor_ext;
 
-    // Calculate power * 65535
+    wire quotient_bit;
+
+    wire [55:0] next_remainder;
+    wire [70:0] next_quotient;
+
     wire [70:0] extended_power;
     wire [70:0] numerator;
 
-    assign extended_power = {16'b0, spectrum_data};
+
+    // =====================================
+    // Feature RAM signals
+    // =====================================
+
+    wire [15:0] feature_q;
+    wire feature_wren;
+
+    reg feature_addr_valid;
+
+
+    // =====================================
+    // Control signals
+    // =====================================
+
+    assign spectrum_addr = bin_index;
+
+    assign done = (state == DONE);
+
+    assign feature_wren =
+        resetn && (state == STORE);
+
+
+    // =====================================
+    // Numerator calculation
+    //
+    // P[k] * 65535
+    // = (P[k] << 16) - P[k]
+    // =====================================
+
+    assign extended_power =
+        {16'd0, spectrum_data};
 
     assign numerator =
-        (extended_power << 16) - extended_power;
+        (extended_power << 16)
+        - extended_power;
 
-    // Restoring division signals
-    wire [55:0] shifted_remainder;
-    wire [55:0] divisor_extended;
+
+    // =====================================
+    // Restoring binary division
+    // =====================================
+
+    assign divisor_ext =
+        {1'b0, max_power_reg};
 
     assign shifted_remainder =
         {remainder[54:0], dividend[70]};
 
-    assign divisor_extended =
-        {1'b0, max_power_reg};
-
-    wire quotient_bit;
-
     assign quotient_bit =
-        (shifted_remainder >= divisor_extended);
+        (shifted_remainder >= divisor_ext);
 
-    wire [70:0] next_quotient;
+    assign next_remainder =
+        quotient_bit
+        ? shifted_remainder - divisor_ext
+        : shifted_remainder;
 
     assign next_quotient =
         {quotient[69:0], quotient_bit};
 
-    // Output control signals
-    assign spectrum_addr = bin_index;
-    assign done = (state == DONE);
+
+    // =====================================
+    // Quartus-generated feature RAM
+    // =====================================
+
+    feature_ram_ip FEATURE_RAM (
+        .clock(clk),
+
+        // Write port
+        .wraddress(bin_index),
+        .data(normalized_value),
+        .wren(feature_wren),
+
+        // Read port
+        .rdaddress(feature_addr),
+        .q(feature_q)
+    );
 
 
     // =====================================
-    // Normalized feature memory
+    // Synchronize memory read validity
     // =====================================
 
     always @(posedge clk) begin
 
-        if (resetn && state == STORE)
-            feature_mem[bin_index] <= normalized_value;
+        if (!resetn)
 
-        if (feature_addr <= 10'd512)
-            feature_data <= feature_mem[feature_addr];
+            feature_addr_valid <= 1'b0;
+
         else
-            feature_data <= 16'd0;
+
+            feature_addr_valid <=
+                (feature_addr <= 10'd512);
 
     end
 
 
+    // Output normalized feature
+    assign feature_data =
+        feature_addr_valid
+        ? feature_q
+        : 16'd0;
+
+
     // =====================================
-    // Normalization FSM
+    // Finite state machine
     // =====================================
 
     always @(posedge clk) begin
@@ -113,15 +186,14 @@ module normalization (
 
             max_power_reg <= 0;
 
+            normalized_value <= 0;
+
             dividend <= 0;
             quotient <= 0;
             remainder <= 0;
-
             div_count <= 0;
 
-            normalized_value <= 0;
-
-            silence <= 0;
+            silence <= 1'b0;
 
         end
 
@@ -129,7 +201,11 @@ module normalization (
 
             case (state)
 
-                IDLE, DONE: begin
+                // =========================
+                // Wait for completed spectrum
+                // =========================
+
+                IDLE: begin
 
                     if (start && spectrum_done) begin
 
@@ -137,7 +213,8 @@ module normalization (
 
                         max_power_reg <= max_power;
 
-                        silence <= (max_power == 0);
+                        silence <=
+                            (max_power == 55'd0);
 
                         state <= READ_BIN;
 
@@ -146,27 +223,34 @@ module normalization (
                 end
 
 
-                READ_BIN: begin
+                // =========================
+                // Wait for spectrum RAM
+                // =========================
 
-                    // Wait for synchronous RAM read
+                READ_BIN: begin
 
                     state <= PREPARE;
 
                 end
 
 
+                // =========================
+                // Prepare normalization
+                // =========================
+
                 PREPARE: begin
 
-                    // Avoid division by zero
-                    if (max_power_reg == 0) begin
+                    // Silence or zero-power bin
+                    if ((max_power_reg == 55'd0)
+                        || (spectrum_data == 55'd0)) begin
 
-                        normalized_value <= 0;
+                        normalized_value <= 16'd0;
 
                         state <= STORE;
 
                     end
 
-                    // Maximum power becomes 65535
+                    // Maximum-power bin
                     else if (spectrum_data >=
                              max_power_reg) begin
 
@@ -176,23 +260,16 @@ module normalization (
 
                     end
 
-                    // Zero power becomes zero
-                    else if (spectrum_data == 0) begin
-
-                        normalized_value <= 0;
-
-                        state <= STORE;
-
-                    end
-
+                    // Prepare sequential division
                     else begin
 
                         dividend <= numerator;
 
                         quotient <= 0;
+
                         remainder <= 0;
 
-                        div_count <= 0;
+                        div_count <= 7'd71;
 
                         state <= DIVIDE;
 
@@ -201,27 +278,24 @@ module normalization (
                 end
 
 
+                // =========================
+                // Perform binary division
+                // =========================
+
                 DIVIDE: begin
 
-                    dividend <= dividend << 1;
+                    dividend <=
+                        {dividend[69:0], 1'b0};
+
+                    remainder <= next_remainder;
 
                     quotient <= next_quotient;
 
-                    if (quotient_bit) begin
+                    div_count <= div_count - 1'b1;
 
-                        remainder <= shifted_remainder
-                                   - divisor_extended;
 
-                    end
-
-                    else begin
-
-                        remainder <= shifted_remainder;
-
-                    end
-
-                    // Last bit of the division
-                    if (div_count == 7'd70) begin
+                    // Last division iteration
+                    if (div_count == 7'd1) begin
 
                         normalized_value <=
                             next_quotient[15:0];
@@ -230,16 +304,17 @@ module normalization (
 
                     end
 
-                    else begin
-
-                        div_count <= div_count + 1'b1;
-
-                    end
-
                 end
 
 
+                // =========================
+                // Store normalized feature
+                // =========================
+
                 STORE: begin
+
+                    // RAM writes automatically
+                    // because feature_wren = 1
 
                     if (bin_index == 10'd512) begin
 
@@ -250,6 +325,28 @@ module normalization (
                     else begin
 
                         bin_index <= bin_index + 1'b1;
+
+                        state <= READ_BIN;
+
+                    end
+
+                end
+
+
+                // =========================
+                // Normalization completed
+                // =========================
+
+                DONE: begin
+
+                    if (start && spectrum_done) begin
+
+                        bin_index <= 0;
+
+                        max_power_reg <= max_power;
+
+                        silence <=
+                            (max_power == 55'd0);
 
                         state <= READ_BIN;
 

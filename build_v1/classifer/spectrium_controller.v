@@ -14,7 +14,7 @@ module spectrum_controller (
 
     // Spectrum memory read interface
     input [9:0] spectrum_addr,
-    output reg [54:0] spectrum_data,
+    output wire [54:0] spectrum_data,
 
     // Maximum power of current spectrum
     output reg [54:0] max_power,
@@ -35,8 +35,10 @@ module spectrum_controller (
     // Current frequency bin
     reg [9:0] bin_index;
 
-    // Power spectrum memory
-    reg [54:0] power_mem [0:512];
+    // Power spectrum memory signals
+    wire [54:0] power_q;
+    wire power_wren;
+    reg spectrum_addr_valid;
 
     // Magnitude module signals
     wire mag_valid_in;
@@ -46,10 +48,57 @@ module spectrum_controller (
     // Temporary power register
     reg [54:0] power_buffer;
 
+
+    // =====================================
     // Control signals
+    // =====================================
+
     assign fft_result_addr = bin_index;
+
     assign mag_valid_in = (state == SEND_MAG);
+
     assign done = (state == DONE);
+
+    assign power_wren = resetn && (state == STORE);
+
+
+    // =====================================
+    // Quartus-generated power RAM
+    // =====================================
+
+    power_ram_ip POWER_RAM (
+        .clock(clk),
+
+        // Write port
+        .wraddress(bin_index),
+        .data(power_buffer),
+        .wren(power_wren),
+
+        // Read port
+        .rdaddress(spectrum_addr),
+        .q(power_q)
+    );
+
+
+    // =====================================
+    // Synchronize read validity
+    // =====================================
+
+    always @(posedge clk) begin
+
+        if (!resetn)
+            spectrum_addr_valid <= 1'b0;
+
+        else
+            spectrum_addr_valid <=
+                (spectrum_addr <= 10'd512);
+
+    end
+
+    assign spectrum_data = spectrum_addr_valid
+                           ? power_q
+                           : 55'd0;
+
 
     // =====================================
     // Magnitude module
@@ -70,22 +119,6 @@ module spectrum_controller (
         .valid_out(mag_valid_out)
     );
 
-    // =====================================
-    // Spectrum memory read and write
-    // =====================================
-
-    always @(posedge clk) begin
-
-        if (resetn && state == STORE) begin
-            power_mem[bin_index] <= power_buffer;
-        end
-
-        if (spectrum_addr <= 10'd512)
-            spectrum_data <= power_mem[spectrum_addr];
-        else
-            spectrum_data <= 55'd0;
-
-    end
 
     // =====================================
     // Finite state machine
@@ -123,7 +156,6 @@ module spectrum_controller (
                 READ_BIN: begin
 
                     // Wait for synchronous FFT RAM
-
                     state <= SEND_MAG;
 
                 end
@@ -131,8 +163,7 @@ module spectrum_controller (
 
                 SEND_MAG: begin
 
-                    // Magnitude module receives R and I
-
+                    // Magnitude receives FFT data
                     state <= WAIT_MAG;
 
                 end
@@ -191,7 +222,9 @@ module spectrum_controller (
 
 
                 default: begin
+
                     state <= IDLE;
+
                 end
 
             endcase
