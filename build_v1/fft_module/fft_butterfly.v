@@ -1,5 +1,5 @@
 module fft_butterfly #(
-    parameter DATA_WIDTH = 26,
+    parameter DATA_WIDTH = 27,
     parameter TW_WIDTH = 16,
     parameter FRAC_BITS = 15
 )(
