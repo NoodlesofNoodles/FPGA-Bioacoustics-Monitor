@@ -1,23 +1,21 @@
-module twiddle_rom (
-    input clk,
-    input [8:0] k,
+module twiddle_rom (clk, k, wr, wi);
 
-    output signed [15:0] wr,
-    output signed [15:0] wi
-);
+    input wire clk;
+    input wire [8:0] k;
 
-    reg [31:0] rom [0:511];
-    reg [31:0] data;
+    output wire signed [15:0] wr;
+    output wire signed [15:0] wi;
 
-    initial begin
-        $readmemh("twiddle_rom.hex", rom);
-    end
+    wire [31:0] q;
 
-    always @(posedge clk) begin
-        data <= rom[k];
-    end
+    twiddle_rom_ip ROM (
+        .address(k),
+        .clock(clk),
+        .q(q)
+    );
 
-    assign wr = data[31:16];
-    assign wi = data[15:0];
+    assign wr = q[31:16];
+    assign wi = q[15:0];
 
 endmodule
+
