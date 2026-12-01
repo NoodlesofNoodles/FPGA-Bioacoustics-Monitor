@@ -209,19 +209,49 @@ module build_v1_top (
     );
 
     // 14. Continuous live classification controller
-    live_classification_controller LIVE_CTRL (
-        .clk(CLOCK_50), .resetn(resetn),
-        .init_done(init_done), .init_error(init_error),
-        .audio_start(mic_start), .audio_frame_ready(mic_frame_ready),
-        .audio_done(mic_done), .fft_start(live_fft_start), .fft_done(fft_done),
-        .spectrum_start(live_spectrum_start), .spectrum_done(spectrum_done),
-        .normalization_start(live_norm_start), .normalization_done(normalization_done),
-        .classifier_start(classifier_start), .classifier_done(classifier_done),
-        .classifier_result_valid(classifier_result_valid),
-        .classifier_bird_id(classifier_bird_id),
-        .display_bird_id(display_bird_id), .display_valid(display_valid),
-        .result_update(result_update), .busy(live_busy), .error(live_error)
-    );
+
+live_classification_controller #(
+
+    .SILENCE_THRESHOLD  (55'd1000000),
+    .DISTANCE_THRESHOLD (26'd1000000)
+
+) LIVE_CTRL (
+
+    .clk                     (CLOCK_50),
+    .resetn                  (resetn),
+
+    .init_done               (init_done),
+    .init_error              (init_error),
+
+    .audio_start             (live_audio_start),
+    .audio_frame_ready       (mic_frame_ready),
+    .audio_done              (mic_done),
+
+    .fft_start               (live_fft_start),
+    .fft_done                (fft_done),
+
+    .spectrum_start          (live_spectrum_start),
+    .spectrum_done           (spectrum_done),
+    .max_power               (max_power),
+
+    .normalization_start     (live_norm_start),
+    .normalization_done      (normalization_done),
+
+    .classifier_start        (classifier_start),
+    .classifier_done         (classifier_done),
+    .classifier_result_valid (classifier_result_valid),
+    .classifier_bird_id      (classifier_bird_id),
+    .best_distance           (best_distance),
+
+    .display_bird_id         (display_bird_id),
+    .display_valid           (display_valid),
+    .result_update           (result_update),
+
+    .busy                    (live_busy),
+    .error                   (live_error)
+
+);
+
 
     // 15. VGA display wrapper
     bird_vga_display DISPLAY (
