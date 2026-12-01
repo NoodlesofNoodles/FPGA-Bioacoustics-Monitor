@@ -223,7 +223,7 @@ live_classification_controller #(
     .init_done               (init_done),
     .init_error              (init_error),
 
-    .audio_start             (audio_start),
+    .audio_start             (mic_start),
     .audio_frame_ready       (mic_frame_ready),
     .audio_done              (mic_done),
 
