@@ -1,0 +1,151 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/final_project/build_v1/fft
+vcomplex_mult
+!s110 1796068402
+!i10b 1
+!s100 b9Nc9R_Ao`?OVB@djJN]20
+IhhEjlnDPl@M9@TgVX4cDg3
+Z1 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1795719510
+8D:/final_project/build_v1/fft/complex_mult.v
+FD:/final_project/build_v1/fft/complex_mult.v
+L0 1
+Z2 OV;L;10.5b;63
+r1
+!s85 0
+31
+!s108 1796068402.000000
+!s107 D:/final_project/build_v1/fft/complex_mult.v|
+!s90 -reportprogress|300|-work|work|D:/final_project/build_v1/fft/complex_mult.v|
+!i113 1
+o-work work
+Z3 tCvgOpt 0
+vfft_butterfly
+Z4 !s110 1796068602
+!i10b 1
+!s100 Z3O1kdRX<?B0`<`@Q@58D0
+IJkVCTgRQH?GnIJQSl[KXn3
+R1
+R0
+w1795719743
+8fft_butterfly.v
+Ffft_butterfly.v
+L0 2
+R2
+r1
+!s85 0
+31
+Z5 !s108 1796068602.000000
+!s107 fft_butterfly.v|
+!s90 -reportprogress|300|fft_butterfly.v|
+!i113 1
+R3
+vfft_controller
+R4
+!i10b 1
+!s100 _dF4VZBJd0KH01R>?8JDe1
+Io:aEYo=o]Wo9HbW?JXYM42
+R1
+R0
+w1796067766
+8fft_controller.v
+Ffft_controller.v
+L0 2
+R2
+r1
+!s85 0
+31
+R5
+!s107 fft_controller.v|
+!s90 -reportprogress|300|fft_controller.v|
+!i113 1
+R3
+vfft_memory
+R4
+!i10b 1
+!s100 B?4Mg6aiFH`kc<ojT;dgO2
+ITB>;m^6IH8mH^n;FjkK?R3
+R1
+R0
+w1795720189
+8fft_memory.v
+Ffft_memory.v
+L0 2
+R2
+r1
+!s85 0
+31
+R5
+!s107 fft_memory.v|
+!s90 -reportprogress|300|fft_memory.v|
+!i113 1
+R3
+vfft_testbench
+R4
+!i10b 1
+!s100 bJ12P_E13l[7`T52`Tb7O1
+Ikn:lO82]nG_1d2k7^b?4M3
+R1
+R0
+w1796067959
+8test_bench.v
+Ftest_bench.v
+L0 4
+R2
+r1
+!s85 0
+31
+R5
+!s107 test_bench.v|
+!s90 -reportprogress|300|test_bench.v|
+!i113 1
+R3
+vfft_top
+R4
+!i10b 1
+!s100 e9Y3`B[f8zZLP?0d1d?R^2
+ITAG<<1mYX_Z0NP9;X=6Jn2
+R1
+R0
+w1796067871
+8fft_top.v
+Ffft_top.v
+L0 2
+R2
+r1
+!s85 0
+31
+R5
+!s107 fft_top.v|
+!s90 -reportprogress|300|fft_top.v|
+!i113 1
+R3
+vtwiddle_rom
+R4
+!i10b 1
+!s100 O=5[U[h43?M4S1AML5z`E0
+IXM>4Faz4UZVi;<N^a^0HT0
+R1
+R0
+w1795894700
+8twiddle_rom.v
+Ftwiddle_rom.v
+L0 1
+R2
+r1
+!s85 0
+31
+R5
+!s107 twiddle_rom.v|
+!s90 -reportprogress|300|twiddle_rom.v|
+!i113 1
+R3
